@@ -154,29 +154,22 @@ td.t{font-weight:800;color:var(--gold)}
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
-\n<!-- Mobile controls layer -->
-<style id="mobile-controls-style">:root{--mobile-accent:#ffc42b;}
-#mobile-controls{display:none}
-@media (pointer:coarse),(max-width:800px),(orientation:landscape) and (max-height:800px){
-  #mobile-controls{display:block;position:fixed;inset:0;z-index:9999;pointer-events:none;font-family:inherit;--mc-bg:rgba(9,8,18,.72);--mc-border:color-mix(in srgb,var(--mobile-accent) 72%,white 28%);--mc-glow:color-mix(in srgb,var(--mobile-accent) 24%,transparent);}
-  #mobile-controls .mc-pad{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));width:154px;height:154px;pointer-events:auto;touch-action:none;}
-  #mobile-controls button{position:absolute;display:grid;place-items:center;width:52px;height:52px;border:2px solid var(--mc-border);border-radius:16px;background:var(--mc-bg);box-shadow:0 5px 0 rgba(0,0,0,.28),0 0 18px var(--mc-glow);color:#fff;font:800 21px/1 inherit;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;}
-  #mobile-controls button:active,#mobile-controls button.mc-held{transform:translateY(3px) scale(.96);background:color-mix(in srgb,var(--mobile-accent) 35%,#111 65%);}
-  #mobile-controls .up{left:51px;top:0}.left{left:0;top:51px}.down{left:51px;top:102px}.right{left:102px;top:51px}
-  #mobile-controls .mc-actions{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:170px;height:170px;pointer-events:none;}
-  #mobile-controls .mc-actions button{pointer-events:auto;width:58px;height:58px;border-radius:50%;font-size:14px;letter-spacing:.02em;}
-  #mobile-controls .mc-primary{right:0;bottom:48px;background:color-mix(in srgb,var(--mobile-accent) 48%,#15121d 52%);font-size:20px!important}
-  #mobile-controls .mc-secondary{right:74px;bottom:0}.mc-util{right:74px;bottom:96px}.mc-dash{right:0;bottom:0}
-  #mobile-controls .mc-look{position:absolute;inset:0;pointer-events:none;touch-action:none;z-index:0;}
-  #mobile-controls .mc-label{position:absolute;left:50%;bottom:max(5px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:4px 10px;border-radius:99px;background:rgba(0,0,0,.45);color:#fff9;font-size:11px;white-space:nowrap;pointer-events:none}
-  #mobile-start{position:absolute;left:50%;top:max(64px,calc(env(safe-area-inset-top) + 46px));transform:translateX(-50%);padding:10px 20px;border:2px solid var(--mc-border);border-radius:99px;background:var(--mc-bg);color:#fff;font:800 15px/1 inherit;box-shadow:0 4px 0 #0006;pointer-events:auto;}
-  @media (orientation:landscape) and (max-height:520px){#mobile-controls .mc-pad{transform:scale(.8);transform-origin:left bottom}#mobile-controls .mc-actions{transform:scale(.8);transform-origin:right bottom}#mobile-start{top:calc(env(safe-area-inset-top) + 10px)}}
+<!-- Mobile styles for native #touch controls -->
+<style id="mobile-native-controls">
+@media (pointer:coarse),(max-width:900px),(orientation:landscape) and (max-height:540px){
+  #title{overflow-y:auto;grid-template-rows:1fr;align-items:center}
+  #title .keys{display:none}
+  .poster{padding:16px clamp(16px,4vw,48px)}
+  h1 .l1{font-size:clamp(34px,8vw,72px)}
+  h1 .l2{font-size:clamp(22px,4.8vw,44px)}
+  .vs{margin:8px 0 14px}
+  .fpsrow{margin-top:12px}
 }
-</style>
-<style id="mobile-theme-5">:root{--mobile-accent:#ffc42b;}.mc-theme-muay button{border-radius:10px;border:3px solid #ffc42b;background:linear-gradient(180deg,#d8232f,#55111a);box-shadow:0 4px 0 #1b080d;color:#fff0cf}.mc-theme-muay .mc-primary{border-radius:50%;background:#d8232f}.mc-theme-muay .mc-secondary{background:#1f63d6}</style><style id="mobile-landscape-style">#mobile-rotate{display:none}@media (orientation:portrait) and (pointer:coarse), (orientation:portrait) and (max-width:800px){#mobile-rotate{position:fixed;inset:0;z-index:10001;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,#ffc42b 22%,#090712 78%),#05040b 70%);color:#fff;text-align:center;font-family:inherit}#mobile-rotate .rotate-mark{width:74px;height:74px;border:3px solid #ffc42b;border-radius:22px;display:grid;place-items:center;font-size:42px;color:#ffc42b;transform:rotate(-35deg);box-shadow:0 0 25px color-mix(in srgb,#ffc42b 45%,transparent)}#mobile-rotate strong{font-size:clamp(20px,6vw,30px)}#mobile-rotate span{opacity:.75;font-size:14px}#mobile-controls{visibility:hidden!important;pointer-events:none!important}}@media (orientation:landscape) and (pointer:coarse){#mobile-rotate{display:none!important}}</style><style id="mobile-native-controls">
-@media (pointer:coarse),(max-width:800px),(orientation:landscape) and (max-height:800px){#mobile-controls{display:none!important}}
-#touch{background:linear-gradient(180deg,transparent 0 42%,rgba(21,12,18,.82) 100%);padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));}#touch button{border-radius:12px;border-color:#ffc42b;background:linear-gradient(180deg,#4a1820,#150c12);box-shadow:0 4px 0 #070309;color:#fff0cf;min-height:clamp(48px,10vh,68px)}#touch button.on{background:#ffc42b;color:#150c12;transform:translateY(3px)}</style></head>
-<body><div id="mobile-rotate" role="status" aria-live="polite"><div class="rotate-mark">↻</div><strong>หมุนจอเป็นแนวนอน</strong><span>เกม 5 ออกแบบสำหรับการเล่นแบบ Landscape</span></div>
+#touch{background:linear-gradient(180deg,transparent 0 42%,rgba(21,12,18,.82) 100%);padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+#touch button{border-radius:12px;border-color:#ffc42b;background:linear-gradient(180deg,#4a1820,#150c12);box-shadow:0 4px 0 #070309;color:#fff0cf;min-height:clamp(46px,10vh,64px);-webkit-tap-highlight-color:transparent}
+#touch button.on{background:#ffc42b;color:#150c12;transform:translateY(3px)}
+</style></head>
+<body>
 <canvas id="c" tabindex="-1" aria-label="สังเวียนมวยไทย 3 มิติ"></canvas>
 
 <div id="hud" hidden>
@@ -1476,7 +1469,7 @@ class Game {
   }
   start() {
     snd.init(); snd.startMusic(); snd.target = 92; this.f.forEach((f, i) => { this.freshStats(f); f.downs = f.hpDowns = 0; f.dmgMul = i ? LEVELS[this.lvl].dmg : 1; }); this.ai = new AI(this.f[1], this.lvl); this.ai1 = new AI(this.f[0], this.lvl); this.scores = []; this.round = 1; this.time = ROUND_TIME;
-    $('title').hidden = true; $('result').hidden = true; if (matchMedia('(pointer:coarse)').matches) document.body.classList.add('touch'); document.activeElement && document.activeElement.blur(); this.intro();
+    $('title').hidden = true; $('result').hidden = true; if (matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window || navigator.maxTouchPoints > 0) document.body.classList.add('touch'); document.activeElement && document.activeElement.blur(); this.intro();
   }
   intro() {
     this.enter('intro'); hud.fade(1); $('legend').style.visibility = 'hidden'; const [a, b] = this.f, set = () => { this.place(1.15); this.mong(true); this.f.forEach(f => { f.wantNeutral = true; f.neutral = 1; }); };
@@ -1610,9 +1603,11 @@ const camera = new THREE.PerspectiveCamera(38, 1, .08, 260); const cam = new Cam
 buildTextures(); const arena = buildArena(scene, renderer); const fx = new FX(scene); const game = new Game();
 const p1 = new Fighter(RED), p2 = new Fighter(BLUE); p1.opp = p2; p2.opp = p1; game.f = [p1, p2]; scene.add(p1.root, p2.root);
 
-/* post: ลบรอยหยักเฉพาะตอนวาดฉาก แล้วรวม bloom + โทนแมป + เกรดสี + ขอบมืด + สีเหลื่อมไว้ในรอบเดียว
-   (ถ้าไล่ทีละ pass บนบัฟเฟอร์ MSAA จะเสียแรงการ์ดจอฟรี ๆ จนโปรแกรมอัดจออย่าง OBS แย่งไม่ทัน) */
-const sceneRT = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 });
+/* post: รองรับมือถืออย่างปลอดภัย ถ้า GPU มือถือไม่รองรับ HalfFloat/MSAA ให้ fallback อัตโนมัติไม่ให้จอดำหรือค้าง */
+const IS_MOBILE = matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+const canHalfFloat = renderer.capabilities.isWebGL2 && (renderer.extensions.has('EXT_color_buffer_float') || renderer.extensions.has('EXT_color_buffer_half_float'));
+let usePost = true;
+const sceneRT = new THREE.WebGLRenderTarget(4, 4, { type: canHalfFloat ? THREE.HalfFloatType : THREE.UnsignedByteType, samples: (!IS_MOBILE && renderer.capabilities.isWebGL2) ? 4 : 0 });
 const bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), .34, .60, 1.0);
 bloom.materialHighPassFilter.fragmentShader = bloom.materialHighPassFilter.fragmentShader.replace(/(vec4 texel = [^;]+;)/, "$1 texel = clamp(texel, 0., 40.);"); /* กันค่า NaN จากขอบ MSAA ลามทั้งจอ */
 bloom.renderToScreen = true; bloom.basic.visible = bloom.blendMaterial.visible = false; /* ใช้แค่ภาพเรืองแสง ไม่ให้มันวาดทับจอเอง */
@@ -1624,10 +1619,17 @@ const grade = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, to
   float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,1.10);c=mix(c,c*vec3(1.05,1.0,.93),smoothstep(.2,.9,l));c+=vec3(.012,.006,.018)*(1.-l);c*=1.-smoothstep(.16,.62,r)*.62;c+=vec3(1.,.72,.18)*gold*gold*(.10+r*.75);c+=(fract(sin(dot(u*vec2(917.,613.)+t,vec2(12.98,78.23)))*43758.5)-.5)*.022;gl_FragColor=vec4(c,1.);}` });
 const quad = new FullScreenQuad(grade);
 
-let PR = min(window.devicePixelRatio || 1, 1.75);
-function resize() { const w = innerWidth, h = innerHeight; if (!w || !h) return; renderer.setPixelRatio(PR); renderer.setSize(w, h, false); const W = Math.round(w * PR), Hh = Math.round(h * PR); sceneRT.setSize(W, Hh); bloom.setSize(W, Hh); camera.aspect = w / h; camera.updateProjectionMatrix(); const H = h * PR; fx.mat.uniforms.H.value = H; arena.dots.uniforms.H.value = H; }
+let PR = min(window.devicePixelRatio || 1, IS_MOBILE ? 1.25 : 1.75);
+function resize() { const w = innerWidth, h = innerHeight; if (!w || !h) return; renderer.setPixelRatio(PR); renderer.setSize(w, h, false); const W = Math.round(w * PR), Hh = Math.round(h * PR); if (usePost) { sceneRT.setSize(W, Hh); bloom.setSize(W, Hh); } camera.aspect = w / h; camera.updateProjectionMatrix(); const H = h * PR; fx.mat.uniforms.H.value = H; arena.dots.uniforms.H.value = H; }
 addEventListener('resize', resize); resize();
-function render() { grade.uniforms.ab.value = game.ab; grade.uniforms.gold.value = game.gold; grade.uniforms.t.value = cam.time % 7; renderer.setRenderTarget(sceneRT); renderer.clear(); renderer.render(scene, camera); bloom.render(renderer, null, sceneRT, 0, false); renderer.setRenderTarget(null); quad.render(renderer); }
+function render() {
+  if (!usePost) { renderer.setRenderTarget(null); renderer.render(scene, camera); return; }
+  try {
+    grade.uniforms.ab.value = game.ab; grade.uniforms.gold.value = game.gold; grade.uniforms.t.value = cam.time % 7;
+    renderer.setRenderTarget(sceneRT); renderer.clear(); renderer.render(scene, camera);
+    bloom.render(renderer, null, sceneRT, 0, false); renderer.setRenderTarget(null); quad.render(renderer);
+  } catch (e) { usePost = false; renderer.setRenderTarget(null); renderer.render(scene, camera); }
+}
 
 $('nmR').innerHTML = `${RED.name}<small>${RED.gym}</small>`; $('nmB').innerHTML = `${BLUE.name}<small>${BLUE.gym}</small>`; $('tR').textContent = RED.name + ' ' + RED.gym; $('tB').textContent = BLUE.name + ' ' + BLUE.gym;
 const USED = new Set(['KeyA', 'KeyD', 'KeyW', 'KeyJ', 'KeyK', 'KeyU', 'KeyI', 'KeyP', 'KeyM', 'KeyH', 'Space', 'Escape', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp']);
@@ -1635,6 +1637,7 @@ addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || !US
 addEventListener('keyup', e => { game.keys[e.code] = false; }); addEventListener('blur', () => { game.keys = {}; });
 document.addEventListener('visibilitychange', () => { if (document.hidden && !window.__test) game.pause(true); });
 $('bStart').onclick = () => game.start(); $('bAgain').onclick = () => game.start(); $('bMenu').onclick = () => game.title(); $('bResume').onclick = () => game.pause(false); $('bQuit').onclick = () => { game.pause(false); game.title(); };
+$('break').onclick = () => { if (game.phase === 'break' && game.pt > .4) game.nextRound(); };
 $('seg').onclick = e => { const b = e.target.closest('button'); if (!b) return; game.lvl = +b.dataset.l; for (const q of $('seg').children) q.setAttribute('aria-pressed', q === b); $('bStart').focus({ preventScroll: true }); };
 for (const b of document.querySelectorAll('#touch button')) { const k = b.dataset.k; b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); b.classList.add('on'); game.key(k, true); }); for (const n of ['pointerup', 'pointercancel']) b.addEventListener(n, () => { b.classList.remove('on'); game.keys[k] = false; }); }
 
@@ -1657,15 +1660,9 @@ function frame(now) {
   if (raw < .25) { acc += raw; fr++; } if (acc > 2.5) { const ms = acc / fr * 1000; acc = fr = 0; if (fixed) return;
     if (slowMs && ms > slowMs * .92) { PR = slowPR; fixed = true; resize(); } else if (ms > 23 && PR > .7) { slowMs = ms; slowPR = PR; PR = max(.7, PR * .8); resize(); } else slowMs = 0; }
 }
-game.title(); renderer.compile(scene, camera); window.__ready = true; window.MT = { sceneRT, setCap, setPR: v => { PR = v; resize(); }, grade, game, cam, camera, scene, p1, p2, MOVES, RE, render, snd, fx, arena, bloom, renderer, THREE, resize };
+game.title(); try { renderer.compile(scene, camera); } catch (e) { usePost = false; } window.__ready = true; window.MT = { sceneRT, setCap, setPR: v => { PR = v; resize(); }, grade, game, cam, camera, scene, p1, p2, MOVES, RE, render, snd, fx, arena, bloom, renderer, THREE, resize };
 requestAnimationFrame(frame);
 </script>
-\n<div id="mobile-controls" class="mc-theme-muay" aria-label="มวย · ปุ่มควบคุมมือถือ">
-  <div class="mc-look" aria-hidden="true"></div><div class="mc-pad" aria-label="ต่อย">
-   <button class="up" data-key="ArrowUp" aria-label="ต่อยขึ้น">▲</button><button class="left" data-key="ArrowLeft" aria-label="ต่อยซ้าย">◀</button><button class="down" data-key="ArrowDown" aria-label="ต่อยลง">▼</button><button class="right" data-key="ArrowRight" aria-label="ต่อยขวา">▶</button></div>
-  <div class="mc-actions" aria-label="มวย"><button class="mc-primary" data-key="Space" aria-label="ต่อย">ต่อย</button><button class="mc-secondary" data-key="KeyE" aria-label="การ์ด">การ์ด</button><button class="mc-util" data-key="KeyF" aria-label="พิเศษ">พิเศษ</button><button class="mc-dash" data-key="ShiftLeft" aria-label="ก้าว">ก้าว</button></div>
-  <button id="mobile-start" aria-label="ขึ้นเวที">ขึ้นเวที</button><div class="mc-label">มวย · ลากฉากเพื่อหมุนมุมมอง</div></div>
-<script>(()=>{const root=document.getElementById('mobile-controls');if(!root)return;const key=(code,down)=>window.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{code,key:code==='Space'?' ':undefined,bubbles:true,cancelable:true}));root.querySelectorAll('[data-key]').forEach(btn=>{let active=false;const down=e=>{e.preventDefault();if(active)return;active=true;btn.classList.add('mc-held');btn.setPointerCapture?.(e.pointerId);key(btn.dataset.key,true)};const up=e=>{if(!active)return;active=false;btn.classList.remove('mc-held');key(btn.dataset.key,false)};btn.addEventListener('pointerdown',down);['pointerup','pointercancel','pointerleave'].forEach(n=>btn.addEventListener(n,up))});const start=document.getElementById('mobile-start');start.addEventListener('click',()=>{const b=document.querySelector('#play:not([disabled]),#start:not([disabled]),#bStart:not([disabled]),#begin:not([disabled])');if(b){start.style.display='none';b.click()}else{key('Enter',true);setTimeout(()=>key('Enter',false),60)}});document.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.target.closest('#mobile-controls'))return;root._drag=true;root._lx=e.clientX;root._ly=e.clientY;document.querySelector('canvas')?.dispatchEvent(new MouseEvent('mousedown',{bubbles:true,clientX:e.clientX,clientY:e.clientY}))},{passive:true});document.addEventListener('pointermove',e=>{if(!root._drag||e.target.closest('#mobile-controls'))return;const dx=e.clientX-root._lx,dy=e.clientY-root._ly;root._lx=e.clientX;root._ly=e.clientY;if(dx||dy)window.dispatchEvent(new MouseEvent('mousemove',{bubbles:true,movementX:dx,movementY:dy,clientX:e.clientX,clientY:e.clientY}))},{passive:true});document.addEventListener('pointerup',e=>{if(!root._drag)return;root._drag=false;document.dispatchEvent(new MouseEvent('mouseup',{bubbles:true,clientX:e.clientX,clientY:e.clientY}))},{passive:true})})();</script>
 </body>
 </html>
 
